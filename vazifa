@@ -1,0 +1,67 @@
+DROP TABLE IF EXISTS Tasks;
+DROP TABLE IF EXISTS Projects;
+DROP TABLE IF EXISTS Employees;
+DROP TABLE IF EXISTS Departments;
+
+CREATE TABLE Departments (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100),
+    location VARCHAR(100)
+);
+
+
+CREATE TABLE Employees (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100),
+    position VARCHAR(50),
+    department_id INTEGER REFERENCES Departments(id)
+);
+
+
+CREATE TABLE Projects (
+    id SERIAL PRIMARY KEY,
+    title VARCHAR(100),
+    department_id INTEGER REFERENCES Departments(id)
+);
+
+CREATE TABLE Tasks (
+    id SERIAL PRIMARY KEY,
+    description TEXT,
+    project_id INTEGER REFERENCES Projects(id),
+    employee_id INTEGER REFERENCES Employees(id)
+);
+-------------------------------------------------------
+ALTER TABLE Employees
+ADD COLUMN email VARCHAR(100);
+
+ALTER TABLE Employees
+DROP COLUMN email;
+
+ALTER TABLE Projects
+RENAME TO CompanyProjects;
+-------------------------------------------------------
+UPDATE Departments
+SET location = 'Fargona quva'
+WHERE id = 1;
+
+UPDATE Employees
+SET position = 'rp'
+WHERE id = 2;
+
+-----------------------------------------------------
+
+DELETE FROM Departments
+WHERE id = 1;
+
+DELETE FROM Employees
+WHERE id = 2;
+
+DELETE FROM Tasks
+WHERE id = 3;
+-----------------------------------------------------
+SELECT e.id, e.name, e.position, d.name AS department_name
+FROM Employees e
+JOIN Departments d ON e.department_id = d.id;
+
+
+
